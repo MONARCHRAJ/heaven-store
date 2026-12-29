@@ -7,6 +7,7 @@ async function seedProducts(){
  await Product.updateOne(
   {name:'Wide Leg Trousers',image:{$in:[
    'https://assets.st-note.com/img/1768030682-z4bDimgjTyUL95uKRskYlvE7.png?width=1200',
+   'https://cdn.shopify.com/s/files/1/0382/2397/0444/files/FR24WV3004W50901-L20-1_9ee5decb-0d5e-4433-a78b-731a0c924de5.jpg?v=1728236642&width=2048',
    'https://images.unsplash.com/photo-1789110853687-71692f0e86be?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1200',
    'https://images.unsplash.com/photo-1789110853687-71692f0e86be?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=85&w=1200'
   ]}},
