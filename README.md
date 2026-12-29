@@ -1,16 +1,26 @@
 # HEAVEN — Online Store
 
-A responsive e-commerce website for the HEAVEN clothing brand, serving men and women.
+Responsive fashion storefront concept for men and women, built with React and Vite.
 
-## Project status
+## Run locally
 
-Repository initialized. Application source files will be added next.
+1. Install Node.js LTS.
+2. Clone this repository and open its folder in a terminal.
+3. Run `npm install`.
+4. Run `npm run dev` and open the local URL shown by Vite.
 
-## Planned features
+## Current features
 
-- Men’s and women’s collections
-- Product search, filtering, and sorting
-- Product details and shopping cart
-- Customer accounts and order history
-- Admin product and order management
-- Checkout integration in test mode until live credentials are configured
+- Responsive storefront and collection landing page
+- Men, Women, and All product filters
+- Product search and price sorting
+- Shopping bag with quantity controls
+- Favorites interaction
+
+## Important status
+
+This is the first frontend milestone. Products, images, and prices are sample content. Cart contents are kept in memory only. Customer accounts, database, admin management, order processing, shipping, and payment processing are not connected. Checkout is a demo only; do not accept real customer payments through this version.
+
+## Next milestone
+
+Add backend APIs, database-backed products and orders, customer authentication, admin tools, and payment gateway test integration before deployment.
