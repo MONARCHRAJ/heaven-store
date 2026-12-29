@@ -4,7 +4,7 @@ const empty={name:'',description:'',category:'Men',price:'',compareAtPrice:'',st
 const base=api=>api.replace(/\/api\/?$/,'');
 const imageUrl=(api,value)=>!value?'':/^https?:\/\//i.test(value)?value:base(api)+value;
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n||0);
-export default function AdminPanel({api,token,onClose,onChanged}){
+export default function AdminPanel({api,token,onClose,onChanged,fullPage=false}){
  const [tab,setTab]=useState('products');
  const [items,setItems]=useState([]),[orders,setOrders]=useState([]),[form,setForm]=useState(empty),[editing,setEditing]=useState(null),[file,setFile]=useState(null),[preview,setPreview]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');
  const headers={Authorization:'Bearer '+token};
@@ -19,8 +19,8 @@ export default function AdminPanel({api,token,onClose,onChanged}){
  async function archive(p){if(!window.confirm('Remove '+p.name+' from the shop?'))return;setBusy(true);try{const r=await fetch(api+'/products/'+p._id,{method:'DELETE',headers});const d=await r.json();if(!r.ok)throw Error(d.message||'Unable to remove product');setMessage('Product removed from storefront.');await load();onChanged()}catch(e){setError(e.message)}finally{setBusy(false)}}
  async function updateStatus(order,status){setBusy(true);setError('');try{const r=await fetch(api+'/orders/'+order._id+'/status',{method:'PATCH',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({status})});const d=await r.json();if(!r.ok)throw Error(d.message||'Unable to update order');setOrders(list=>list.map(o=>o._id===order._id?d.order:o));setMessage('Order status updated.')}catch(e){setError(e.message)}finally{setBusy(false)}}
  function chooseTab(next){setTab(next);setError('');setMessage('');if(next==='orders')loadOrders();else load()}
- return <div className="modal-backdrop admin-backdrop" onClick={onClose}><section className="admin-modal" onClick={e=>e.stopPropagation()}>
- <div className="admin-heading"><div><small>HEAVEN · SHOP MANAGEMENT</small><h2>Store dashboard</h2><p>Manage your catalogue and customer orders.</p></div><button className="modal-close" onClick={onClose}><X/></button></div>
+ return <div className={fullPage?"admin-backdrop admin-page":"modal-backdrop admin-backdrop"} onClick={fullPage?undefined:onClose}><section className={fullPage?"admin-modal admin-page-modal":"admin-modal"} onClick={e=>e.stopPropagation()}>
+ <div className="admin-heading"><div><small>HEAVEN · SHOP MANAGEMENT</small><h2>Store dashboard</h2><p>Manage your catalogue and customer orders.</p></div>{!fullPage&&<button className="modal-close" onClick={onClose}><X/></button>}</div>
  <div className="admin-tabs"><button className={tab==='products'?'selected':''} onClick={()=>chooseTab('products')}>Products</button><button className={tab==='orders'?'selected':''} onClick={()=>chooseTab('orders')}><ShoppingBag size={14}/> Orders</button></div>
  {error&&<p className="form-error">{error}</p>}{message&&<p className="admin-notice">{message}</p>}
  {tab==='products'?<>
