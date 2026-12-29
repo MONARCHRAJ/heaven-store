@@ -3,7 +3,7 @@ import AdminPanel from './AdminPanel';
 import AdminPage from './AdminPage';
 import { Heart, Search, ShoppingBag, ArrowRight, Plus, Minus, X, Menu, User, Package, LogOut } from 'lucide-react';
 
-const trouserImage = 'https://images.unsplash.com/photo-1789110853687-71692f0e86be?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1200';
+const trouserImage = 'https://image.hm.com/assets/hm/f0/b0/f0b05c6c83552b0d38ef6f0d58daa94302ebfd33.jpg?imwidth=2160';
 const demoProducts = [
 {id:1,name:'Everyday Oversized Tee',category:'Men',price:899,old:1199,tag:'BESTSELLER',tone:'Stone',image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85',description:'A relaxed everyday essential with an easy silhouette.'},
 {id:2,name:'Relaxed Linen Shirt',category:'Men',price:1499,old:1899,tag:'NEW',tone:'Natural',image:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85',description:'Lightweight, breathable and made for effortless days.'},
@@ -32,7 +32,7 @@ export default function App(){
  const [adminOpen,setAdminOpen]=useState(false);
  const notify=msg=>{setNotice(msg);window.setTimeout(()=>setNotice(''),2600)};
  const request=async(path,options={})=>{const isForm=options.body instanceof FormData;const response=await fetch(API+path,{...options,headers:{...(!isForm?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{}),...(options.headers||{})}});const data=await response.json().catch(()=>({message:'Unexpected server response.'}));if(!response.ok)throw new Error(data.message||'Something went wrong.');return data};
- useEffect(()=>{fetch(API+'/products').then(r=>{if(!r.ok)throw new Error();return r.json()}).then(data=>{if(Array.isArray(data.products)&&data.products.length)setCatalog(data.products.map(p=>({id:p._id,name:p.name,category:p.category,price:p.price,old:p.compareAtPrice||p.price,tag:'',tone:p.name==='Wide Leg Trousers'?'Sand':'Everyday',image:productImage(p.image),description:p.description||'A considered everyday essential.',stock:p.stock}))) }).catch(()=>{});},[]);
+ useEffect(()=>{fetch(API+'/products').then(r=>{if(!r.ok)throw new Error();return r.json()}).then(data=>{if(Array.isArray(data.products)&&data.products.length)setCatalog(data.products.map(p=>({id:p._id,name:p.name,category:p.category,price:p.price,old:p.compareAtPrice||p.price,tag:'',tone:p.name==='Wide Leg Trousers'?'Sand':'Everyday',image:p.name==='Wide Leg Trousers'?trouserImage:productImage(p.image),description:p.description||'A considered everyday essential.',stock:p.stock}))) }).catch(()=>{});},[]);
  useEffect(()=>{if(token){request('/auth/me').then(d=>{setAccount(d.user);localStorage.setItem('heaven_user',JSON.stringify(d.user))}).catch(()=>{setToken('');localStorage.removeItem('heaven_token');localStorage.removeItem('heaven_user');setAccount(null)})}},[]);
  const shown=useMemo(()=>{let a=catalog.filter(p=>(category==='All'||p.category===category)&&p.name.toLowerCase().includes(query.toLowerCase()));if(sort==='low')a.sort((x,y)=>x.price-y.price);if(sort==='high')a.sort((x,y)=>y.price-x.price);return a},[catalog,category,query,sort]);
  const count=cart.reduce((n,p)=>n+p.qty,0),total=cart.reduce((n,p)=>n+p.price*p.qty,0);
