@@ -3,7 +3,7 @@ import AdminPanel from './AdminPanel';
 import AdminPage from './AdminPage';
 import { Heart, Search, ShoppingBag, ArrowRight, Plus, Minus, X, Menu, User, Package, LogOut } from 'lucide-react';
 
-const trouserImage = 'https://cdn.shopify.com/s/files/1/0382/2397/0444/files/FR24WV3004W50901-L20-1_9ee5decb-0d5e-4433-a78b-731a0c924de5.jpg?v=1728236642&width=2048';
+const trouserImage = 'https://images.unsplash.com/photo-1789110853687-71692f0e86be?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1200';
 const demoProducts = [
 {id:1,name:'Everyday Oversized Tee',category:'Men',price:899,old:1199,tag:'BESTSELLER',tone:'Stone',image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85',description:'A relaxed everyday essential with an easy silhouette.'},
 {id:2,name:'Relaxed Linen Shirt',category:'Men',price:1499,old:1899,tag:'NEW',tone:'Natural',image:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85',description:'Lightweight, breathable and made for effortless days.'},
