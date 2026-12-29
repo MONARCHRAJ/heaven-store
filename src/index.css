@@ -77,3 +77,5 @@
 
 /* Clothing size selector */
 .size-picker{display:flex;flex-direction:column;gap:8px;margin:18px 0;font-size:9px;letter-spacing:1px;color:#777}.size-picker select{width:100%;max-width:170px;border:1px solid #dedbd3;background:transparent;padding:12px;color:#292923;font:inherit;font-size:11px;letter-spacing:0;outline:none}.cartrow>div>p{margin:6px 0 10px}
+
+.filter-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 26px;padding:14px 0;border-top:1px solid #deddd7;border-bottom:1px solid #deddd7}.filter-row label{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1px;color:#555}.filter-row input[type=number]{width:95px;padding:8px;border:1px solid #d4d2ca;background:transparent;font-size:12px}.filter-row .stock-filter{gap:8px}.filter-row input[type=checkbox]{accent-color:#292923}.filter-row button{border:0;background:none;text-decoration:underline;font-size:9px;letter-spacing:1px}.stock-note{font-size:12px;color:#5d6956}.add:disabled,.checkout:disabled{opacity:.45;cursor:not-allowed}@media(max-width:600px){.filter-row{gap:10px}.filter-row label{font-size:8px}.filter-row input[type=number]{width:76px}}
