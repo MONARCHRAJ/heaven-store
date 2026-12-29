@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Heart, Search, ShoppingBag, ArrowRight, Plus, Minus, X, Menu } from 'lucide-react';
 
 const trouserImage = 'https://rukminim2.flixcart.com/image/480/640/xif0q/trouser/j/q/z/26-kottywomenspant845-kotty-original-imahhd4yew69gvrf.jpeg?q=90';
