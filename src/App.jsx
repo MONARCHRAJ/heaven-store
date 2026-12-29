@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Heart, Search, ShoppingBag, ArrowRight, Plus, Minus, X, Menu } from 'lucide-react';
 
 const products = [
@@ -15,8 +15,10 @@ const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',ma
 
 export default function App(){
  const [category,setCategory]=useState('All'),[query,setQuery]=useState(''),[sort,setSort]=useState('featured');
+ const [catalog,setCatalog]=useState(products);
+ useEffect(()=>{const base=import.meta.env.VITE_API_URL||'http://localhost:5000/api';fetch(base+'/products').then(r=>{if(!r.ok)throw new Error('API unavailable');return r.json()}).then(data=>{if(Array.isArray(data.products)&&data.products.length)setCatalog(data.products.map(p=>({id:p._id,name:p.name,category:p.category,price:p.price,old:p.compareAtPrice||p.price,tag:'',tone:'Everyday',image:p.image||''}))) }).catch(()=>{});},[]);
  const [cart,setCart]=useState([]),[saved,setSaved]=useState([]),[cartOpen,setCartOpen]=useState(false),[menu,setMenu]=useState(false),[notice,setNotice]=useState('');
- const shown=useMemo(()=>{let a=products.filter(p=>(category==='All'||p.category===category)&&p.name.toLowerCase().includes(query.toLowerCase()));if(sort==='low')a.sort((x,y)=>x.price-y.price);if(sort==='high')a.sort((x,y)=>y.price-x.price);return a},[category,query,sort]);
+ const shown=useMemo(()=>{let a=catalog.filter(p=>(category==='All'||p.category===category)&&p.name.toLowerCase().includes(query.toLowerCase()));if(sort==='low')a.sort((x,y)=>x.price-y.price);if(sort==='high')a.sort((x,y)=>y.price-x.price);return a},[catalog,category,query,sort]);
  const count=cart.reduce((n,p)=>n+p.qty,0),total=cart.reduce((n,p)=>n+p.price*p.qty,0);
  const add=p=>{setCart(a=>a.some(x=>x.id===p.id)?a.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x):[...a,{...p,qty:1}]);setNotice('Added to your bag');setTimeout(()=>setNotice(''),1600)};
  const qty=(id,d)=>setCart(a=>a.map(p=>p.id===id?{...p,qty:p.qty+d}:p).filter(p=>p.qty>0));
