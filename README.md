@@ -30,10 +30,22 @@ For admin setup, set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of at least 12 
 - Favorites
 - Loads catalogue from the backend when the API is available, otherwise displays sample fallback products
 
-## Current limitations
+## Current capabilities and launch requirements
 
-The frontend cart is currently browser-memory only and checkout is not connected to order creation. Authentication screens, customer order history, admin dashboard UI, image uploads, and payment gateway integration are not complete. The API supports customer registration/login, product listing and admin product management, and a basic test cash-on-delivery order endpoint. It does not accept online payments. Products and prices are demo content. Do not use this version for live customer transactions.
+The store supports customer registration/login, product catalogue and image uploads, search, category and price filters, price sorting, size selection, stock-aware cart controls, cash-on-delivery test checkout, customer order history, and an admin dashboard for products, inventory and order statuses. Cancelling an order through the admin dashboard restores its item quantities to inventory.
 
-## Next development milestone
+This is still a project/demo deployment, not a production-ready retail service. Online payments are not configured; COD orders are test orders. Courier booking, shipping labels, live tracking, returns/refunds, email/SMS notifications, automated tests and production monitoring are not integrated. Product prices and sample catalogue entries must be reviewed before launch. Do not accept real customer payments until a payment provider is configured and server-side payment verification is tested.
 
-Connect signup/login, build checkout and customer order history, create admin dashboard screens, then test the complete workflow before deployment.
+## Before public deployment
+
+1. Create a production MongoDB Atlas database and restrict network access.
+2. Set a long, random `JWT_SECRET`; replace the demo admin email/password with private credentials of at least 12 characters.
+3. Deploy the backend with `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` environment variables. Never commit `.env` files.
+4. Deploy the frontend with `VITE_API_URL` set to the deployed backend API URL (for example, `https://your-api.example.com/api`).
+5. Configure HTTPS, verify CORS origins, create the admin account using `node utils/createAdmin.js`, and test customer registration, login, image uploads, stock deduction, order cancellation/restocking, and all admin actions.
+6. Add a payment provider (such as Razorpay) only after obtaining merchant credentials; verify payment signatures on the backend. Add a courier provider only after obtaining its account/API credentials.
+
+## Local commands
+
+Frontend: `npm install` then `npm run dev` from the repository root.
+Backend: `cd backend`, `npm install`, copy `.env.example` to `.env`, configure values, then `npm start`.
