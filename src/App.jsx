@@ -15,8 +15,8 @@ const demoProducts = [
 ];
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n||0);
 const API=import.meta.env.VITE_API_URL||'http://localhost:5000/api';
-const API_ORIGIN=API.replace(/\\/api\\/?$/,'');
-const productImage=image=>!image?'':/^https?:\\/\\//i.test(image)?image:API_ORIGIN+image;
+const API_ORIGIN=API.endsWith('/api')?API.slice(0,-4):API;
+const productImage=image=>!image?'':image.startsWith('http')?image:API_ORIGIN+image;
 
 export default function App(){
  const [category,setCategory]=useState('All'),[query,setQuery]=useState(''),[sort,setSort]=useState('featured');
