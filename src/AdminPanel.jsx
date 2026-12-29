@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { X, Pencil, Archive, RefreshCw, ShoppingBag } from 'lucide-react';
 const empty={name:'',description:'',category:'Men',price:'',compareAtPrice:'',stock:'0'};
-const base=api=>api.replace(/\\/api\\/?$/,'');
-const imageUrl=(api,value)=>!value?'':/^https?:\\/\\//i.test(value)?value:base(api)+value;
+const base=api=>api.replace(/\/api\/?$/,'');
+const imageUrl=(api,value)=>!value?'':/^https?:\/\//i.test(value)?value:base(api)+value;
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n||0);
 export default function AdminPanel({api,token,onClose,onChanged}){
  const [tab,setTab]=useState('products');
