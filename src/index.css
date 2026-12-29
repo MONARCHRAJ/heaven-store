@@ -29,3 +29,25 @@
 .admin-order-bottom label{display:flex;align-items:center;gap:8px;color:#777}
 .admin-order-bottom select{border:1px solid #dedbd3;background:transparent;padding:8px;font-size:10px;color:#292923}
 @media(max-width:600px){.admin-order-bottom{align-items:flex-start;flex-direction:column}.admin-order-bottom label{width:100%;justify-content:space-between}}
+
+/* Dedicated HEAVEN administrator page */
+.admin-page{position:relative;inset:auto;z-index:1;display:block;min-height:100vh;background:#eeece5;padding:26px 18px}
+.admin-page-modal{width:min(1050px,100%);max-height:none;min-height:calc(100vh - 52px);margin:0 auto;box-shadow:0 12px 45px #29292312}
+.admin-login-page{min-height:100vh;background:#f2f0e9;color:#292923}
+.admin-login-header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2dfd6}
+.admin-brand{font-size:25px;font-weight:700;letter-spacing:5px;color:#24231f;text-decoration:none}
+.admin-brand span{font-size:9px;vertical-align:top}
+.admin-store-link{display:flex;align-items:center;gap:8px;color:#555;text-decoration:none;font-size:10px;letter-spacing:.7px;text-transform:uppercase}
+.admin-login-wrap{min-height:calc(100vh - 77px);display:grid;place-items:center;padding:35px 18px}
+.admin-login-card{width:min(440px,100%);background:#faf9f5;padding:42px;box-shadow:0 15px 55px #2929230d}
+.admin-login-icon{width:48px;height:48px;border:1px solid #dedbd3;display:grid;place-items:center;margin-bottom:24px}
+.admin-login-card>small{font-size:9px;letter-spacing:1.6px;color:#89857c}
+.admin-login-card h1{font:500 36px 'Playfair Display',serif;margin:10px 0}
+.admin-login-card>p{font-size:11px;line-height:1.7;color:#777}
+.admin-login-card form{display:flex;flex-direction:column;gap:15px;margin-top:24px}
+.admin-login-card label{display:flex;flex-direction:column;gap:7px;font-size:10px;color:#666}
+.admin-login-card input{width:100%;padding:13px;border:1px solid #dedbd3;background:transparent;font:inherit;color:#292923}
+.admin-login-submit{width:100%;padding:15px;background:#292923;color:#fff;border:0;font-size:9px;letter-spacing:1.2px}
+.admin-login-submit:disabled{opacity:.6}
+.admin-login-card .admin-login-foot{border-top:1px solid #e5e2da;padding-top:16px;margin-top:20px;font-size:9px}
+@media(max-width:600px){.admin-page{padding:0}.admin-page-modal{min-height:100vh}.admin-login-card{padding:30px 23px}.admin-login-header{padding:0 18px}}
