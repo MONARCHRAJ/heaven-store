@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import { ShieldCheck, Store, LogOut } from 'lucide-react';
+import { ShieldCheck, Store } from 'lucide-react';
 import AdminPanel from './AdminPanel';
 
 export default function AdminPage({api}){
@@ -26,7 +26,7 @@ export default function AdminPage({api}){
   }catch(e){setError(e.message)}finally{setBusy(false)}
  }
  function logout(){localStorage.removeItem('heaven_token');localStorage.removeItem('heaven_user');setToken('');setAdmin(false);setPassword('');setError('');}
- if(admin&&token)return <AdminPanel api={api} token={token} fullPage onClose={()=>{}} onChanged={()=>{}}/>;
+ if(admin&&token)return <AdminPanel api={api} token={token} fullPage onLogout={logout}/>;
  return <div className="admin-login-page">
   <header className="admin-login-header"><a href="/" className="admin-brand">HEAVEN<span>®</span></a><a href="/" className="admin-store-link"><Store size={15}/> Back to store</a></header>
   <main className="admin-login-wrap"><section className="admin-login-card">
